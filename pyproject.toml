@@ -1,6 +1,6 @@
 [project]
 name = "tasksmith"
-version = "0.0.2"
+version = "0.1.0"
 description = "Generate verifiable Harbor coding tasks from pull requests."
 readme = "README.md"
 license = "Apache-2.0"
@@ -25,7 +25,11 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-dependencies = []
+dependencies = ["numpy>=1.26.0", "pydantic>=2.7.0"]
+
+[project.optional-dependencies]
+sandbox = ["huggingface_hub>=2.5.0"]
+dev = ["pytest>=9.0.3", "ruff>=0.15.12"]
 
 [project.scripts]
 tasksmith = "tasksmith.cli:main"
@@ -36,8 +40,24 @@ Repository = "https://github.com/huggingface/tasksmith"
 Issues = "https://github.com/huggingface/tasksmith/issues"
 
 [build-system]
-requires = ["uv_build>=0.11.2,<0.14.0"]
-build-backend = "uv_build"
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tasksmith"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"operators" = "tasksmith/_bundled_operators"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/operators",
+    "/skills",
+    "/tests",
+    "/README.md",
+    "/LICENSE",
+]
 
 [dependency-groups]
 dev = [

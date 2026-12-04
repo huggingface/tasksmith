@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "examples": [
+    {
+      "example_id": "synth-t2-workbook-recalc-ladder",
+      "domain": "spreadsheet-formulas",
+      "parent_summary": "Parent workbook computed per-shipment billable hours in `Results!B2:B13` and detention charge in `Results!C2:C13` from `Events` and `Policy!B2:B6` (`8/8` solved).",
+      "bad_evolution_anti_pattern": "Asserting malformed quarantine row counts on a clean starter workbook, referencing empty `Policy!B7`, checking formula text substrings like `\"Events\" in cell.value`, or skipping edited-world recalculation so hardcoded World 0 numbers pass.",
+      "good_evolution_pattern": "Keep `inputs/workbook.xlsx` unchanged, preserve `Results!B:C`, and add a dependent cumulative carrier-week cap surcharge in `Results!D2:D13` using portable LibreOffice formulas. Extend `tests/test_outputs.py` via `driver.assert_preservation()`, `driver.assert_parent(0..2)`, and `driver.assert_column_d(0..2, expected_fn)` so only live formulas matching edited worlds pass.",
+      "calibrated_parent_pass_rate": 1.0,
+      "calibrated_child_pass_rate": 0.375,
+      "sample_instruction": "Complete the live formula workbook at `/workspace/outputs/workbook.xlsx` starting from `/workspace/inputs/workbook.xlsx` while leaving all input sheets, headers, and starter values unchanged.\n\nImplement the existing billable-hour and base-charge rules in `Results!B2:C13` plus the new carrier-week cap adjustment in `Results!D2:D13` described in `/workspace/inputs/RULES.md`. Grouping runs per carrier and ISO week in row order, with caps, rounding precision, and policy cell references defined under `Policy!B2:B6`. Every computed cell in `Results!B2:D13` must use dynamic spreadsheet formulas that recalculate accurately when event quantities or policy parameters change."
+    }
+  ]
+}

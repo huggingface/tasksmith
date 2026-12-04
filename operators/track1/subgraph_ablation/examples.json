@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "examples": [
+    {
+      "example_id": "synth-t1-ablate-cronexpr-parser-scheduler",
+      "domain": "python-library-scheduling",
+      "parent_summary": "Parent PR fixed a 4-line leap-year February 29 step bug in `cronlite` (`8/8` solved when localized).",
+      "bad_evolution_anti_pattern": "Ablating unrelated formatting helpers or writing a 450-word `instruction.md` that lists every internal helper name and file path.",
+      "good_evolution_pattern": "Widen the ablation to Rung 3 across the coupled field-step expander and the next-occurrence iterator, keep the untouched merged repo commit as `solution/`, write a 125-word colleague handoff in `instruction.md`, and place edge-case schedules (DST gaps, Feb 29, weekday-OR-day-of-month rules) in `/workspace/context/schedule_cases.json`.",
+      "calibrated_parent_pass_rate": 1.0,
+      "calibrated_child_pass_rate": 0.375,
+      "sample_instruction": "Our `cronlite` package in `/workspace` has unfinished range-expansion and next-fire iteration logic, plus a subtle calendar bug around leap-day and combined day-of-month / day-of-week schedules. Right now `cronlite.next_runs(expr, start_dt, count)` raises `NotImplementedError` on stepped field expressions and miscomputes rollovers across month boundaries.\n\nCheck `/workspace/context/schedule_cases.json` for the exact cron syntax rules (including Vixie OR-semantics when both day-of-month and day-of-week are restricted, `/` step clamping, and `ValueError` validation on out-of-bounds fields) along with concrete reference timestamps.\n\nImplement the missing parsing and iteration behavior in `cronlite` while keeping existing public signatures and timezone-aware `datetime` handling intact."
+    },
+    {
+      "example_id": "synth-t1-ablate-tomlpatch-merge-validate",
+      "domain": "python-config-serialization",
+      "parent_summary": "Parent PR patched dotted-key quoting during inline-table serialization (`8/8` solved).",
+      "bad_evolution_anti_pattern": "Asserting undocumented error message substrings in tests or modifying `solution/` away from the real repository commit.",
+      "good_evolution_pattern": "Ablate both the dotted-key path resolver and the schema constraint validator that consumes resolved paths (Rung 3 across 2 modules), keep untouched repo head in `solution/`, and document all path-escaping and type-coercion rules in `/workspace/context/patch_contract.md`.",
+      "calibrated_parent_pass_rate": 1.0,
+      "calibrated_child_pass_rate": 0.5,
+      "sample_instruction": "We are finishing the patch-application pipeline in `cfgpatch` (`/workspace`), where applying overlay operations to nested configuration trees currently fails on quoted dotted keys and lacks coupled schema-type validation.\n\nPublic callers use `cfgpatch.apply_ops(doc, ops, schema=None)` to apply `set`, `remove`, and `merge` operations and return a new validated mapping without mutating `doc` in place. Read `/workspace/context/patch_contract.md` for the exact dotted-segment escaping rules, conflict exceptions (`PatchConflictError`, `SchemaValidationError`), and atomic rollback behavior when a batch contains an invalid operation.\n\nComplete the implementation under `cfgpatch` so all public patch and validation workflows pass offline."
+    }
+  ]
+}
