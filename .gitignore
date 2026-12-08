@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local pipeline & experiment runtime state (never commit private runs or ledgers)
+runs/
+.tasksmith_cache/
+*.ledger.json
+ledger.json
+

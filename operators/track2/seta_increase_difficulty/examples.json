@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "examples": [
+    {
+      "example_id": "synth-t2-seta-log-rollup",
+      "domain": "terminal-data-processing",
+      "parent_summary": "Parent task counted HTTP 500 lines in a single access log (`8/8` solved).",
+      "bad_evolution_anti_pattern": "Asking the agent to count lines in 10 identical files without adding structural dependencies or edge cases.",
+      "good_evolution_pattern": "Join rotated gzipped + plain access logs against an upstream maintenance-window exclusion table and write per-route error rates.",
+      "calibrated_parent_pass_rate": 1.0,
+      "calibrated_child_pass_rate": 0.625,
+      "sample_instruction": "Aggregate hourly 5xx error rates per API route across the rotated gateway logs in `/workspace/logs/` while excluding requests that fall inside scheduled maintenance windows.\n\nRead `/workspace/config/maintenance_windows.json` for UTC exclusion intervals and output schema details. Deduplicate retried request IDs so a single client request ID is counted at most once per hour, using its final chronological status code. Write the sorted summary JSON to `/workspace/outputs/route_slo_report.json`."
+    }
+  ]
+}

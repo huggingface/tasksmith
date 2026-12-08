@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "examples": [
+    {
+      "example_id": "synth-t1-reloc-semver-range",
+      "domain": "python-library-parsing",
+      "parent_summary": "Parent instruction named `verkit/comparators.py` and instructed changing `<=` to `<` inside `_normalize_tilde_bound`.",
+      "bad_evolution_anti_pattern": "Deleting edge-case semantics altogether so the agent cannot tell whether pre-release tags like `-rc.1` match tilde ranges.",
+      "good_evolution_pattern": "Remove `verkit/comparators.py` and `_normalize_tilde_bound` from `instruction.md`; describe the public `verkit.matches(version, spec)` contract concisely and place concrete failing tilde/pre-release test vectors in `/workspace/context/repro_vectors.json`.",
+      "calibrated_parent_pass_rate": 1.0,
+      "calibrated_child_pass_rate": 0.75,
+      "sample_instruction": "We hit a regression in `verkit` when evaluating tilde version ranges against pre-release tags and zero-padded minor versions. Calling the public range matcher on tilde expressions like `~1.4.0` currently leaks versions from the next minor series when pre-release metadata is attached, while rejecting valid patch pre-releases within the same minor series.\n\nSee `/workspace/context/repro_vectors.json` for the exact failing version expressions, expected boolean outcomes, and boundary rules for build metadata versus pre-release identifiers. Standard caret, wildcard, and compound comma-separated ranges must continue to behave unchanged.\n\nUpdate the `verkit` package under `/workspace` so all public range matching and normalization entrypoints satisfy these semantics offline."
+    }
+  ]
+}

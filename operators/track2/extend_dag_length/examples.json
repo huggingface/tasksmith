@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "examples": [
+    {
+      "example_id": "synth-t2-dag-rebate-waterfall",
+      "domain": "knowledge-financial-workflow",
+      "parent_summary": "Parent task calculated quarterly distributor invoice totals from a clean ledger (`8/8` solved).",
+      "bad_evolution_anti_pattern": "Writing expected JSON numbers by hand without running `solve.sh` in the sandbox, causing rounding drift between `solve.sh` and `test_outputs.py`.",
+      "good_evolution_pattern": "Extend `/workspace/inputs/` with credit-memo reversals and tiered rebate caps, write and run `solution/solve.sh` first to compute exact post-cap clawback journals and cash-pool allocations, then bind `tests/test_outputs.py` to the observed sandbox outputs.",
+      "calibrated_parent_pass_rate": 1.0,
+      "calibrated_child_pass_rate": 0.375,
+      "sample_instruction": "Close the Q3 distributor rebate run using the input ledgers, credit-memo reversals, and tier policy config in `/workspace/inputs/`.\n\nFirst compute net eligible spend per distributor after voided invoices and credit memos dated within the quarter, then apply the progressive rebate tiers and regional pool cap defined in `/workspace/inputs/rebate_policy.json` (pro-rating payouts in integer cents, exact halves away from zero, if total uncapped rebates exceed the regional pool). Finally, net prior-quarter overpayments into the downstream settlement journal.\n\nWrite both `/workspace/outputs/settlement_summary.json` and `/workspace/outputs/journal_entries.jsonl` following the schemas documented in `/workspace/inputs/rebate_policy.json`, leaving all input files untouched."
+    }
+  ]
+}

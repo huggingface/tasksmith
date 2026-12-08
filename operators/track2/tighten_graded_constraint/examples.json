@@ -1,0 +1,15 @@
+{
+  "version": "1.1.0",
+  "examples": [
+    {
+      "example_id": "synth-t2-constraint-sqlite-reconcile",
+      "domain": "terminal-systems-sqlite",
+      "parent_summary": "Parent task imported CSV events into SQLite and exported per-tenant counts (`8/8` solved).",
+      "bad_evolution_anti_pattern": "Checking only row count or file existence in `test_outputs.py` so a stub CSV header or non-idempotent append script passes.",
+      "good_evolution_pattern": "Seed duplicate event UUIDs, out-of-order schema-v2 tombstones, and malformed checksums in `/workspace/spool/`; verify exact ledger conservation, quarantine reason counts, untouched source spool hashes, and deterministic re-run idempotency.",
+      "calibrated_parent_pass_rate": 1.0,
+      "calibrated_child_pass_rate": 0.25,
+      "sample_instruction": "Build an idempotent ingestion and reconciliation CLI `/workspace/reconcile.sh` that processes raw event batches from `/workspace/spool/` into `/workspace/outputs/ledger.sqlite` and writes `/workspace/outputs/audit_manifest.json`.\n\nFollow the checksum, tombstone-supersession, and quarantine rules in `/workspace/spool/SPEC.md`. Malformed rows and checksum mismatches must be recorded in the `quarantine` table rather than aborting valid events, and re-running `/workspace/reconcile.sh` against the same spool must yield identical database rows and manifest totals without mutating `/workspace/spool/`."
+    }
+  ]
+}
